@@ -13,6 +13,7 @@ elif [[ ! -d $CLANG_DIR ]]; then
   exit 1
 fi
 
+CLEAN=false
 CMD_CONFIG=""
 
 defconfigs_update() {
@@ -24,24 +25,23 @@ defconfigs_update() {
   printf "!!! the %s defconfigs will be updated !!!\n" "$DEFCONFIGS"
 }
 
-if [[ ! -d $OUT_DIR ]]; then
-  defconfigs_update
-fi
-
 for arg in "$@"; do
   case "$arg" in
     -c|--clean)
+      CLEAN=true
+
       if [[ ! -d $OUT_DIR || ! -d $CCACHE_DIR ]]; then
         printf "!!! warning: one of the dirs was not found during cleaning !!!\n"
       fi
       rm -rf "$OUT_DIR" "$CCACHE_DIR"
       defconfigs_update
       ;;
-    -ud|--update-defconfs)
-      defconfigs_update
-      ;;
   esac
 done
+
+if [[ $CLEAN == false && (! -d $OUT_DIR || ! -f $OUT_DIR/.config) ]]; then
+  defconfigs_update
+fi
 
 mkdir -p "$OUT_DIR" "$CCACHE_DIR"
 
