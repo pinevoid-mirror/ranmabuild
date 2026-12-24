@@ -16,7 +16,7 @@ fi
 CMD_CONFIG=""
 
 defconfigs_update() {
-  if [[ $DEFCONFIGS -eq "" ]]; then
+  if [[ -z $DEFCONFIGS ]]; then
     printf "!!! error: defconfigs not specified !!!\n" >&2
     exit 1
   fi
