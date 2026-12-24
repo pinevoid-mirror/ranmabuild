@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 source ranmarelease.env
 
 if [[ ! -f $IMAGE_PATH || ! -f $DTBO_PATH ]]; then
@@ -45,7 +47,7 @@ for arg in "$@"; do
 
       cd "$WORK_DIR/ak3"
 
-      zip -r9 "$RELEASE_DIR/$KERNEL_NAME-$DATE_TAG.zip" ./* -x .git\* README.md
+      zip -r9 "$RELEASE_DIR/release/$KERNEL_NAME-$DATE_TAG.zip" ./* -x .git\* README.md
       ;;
   esac
 done

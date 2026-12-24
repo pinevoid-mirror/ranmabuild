@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 source ./ranmabuild.env
 
 if [[ ! -d $SRC_DIR ]]; then
@@ -19,8 +21,12 @@ defconfigs_update() {
     exit 1
   fi
   CMD_CONFIG="make \"\$@\" $DEFCONFIGS"
-  printf "!!! the %s defconfigs will be updated !!!" "$DEFCONFIGS"
+  printf "!!! the %s defconfigs will be updated !!!\n" "$DEFCONFIGS"
 }
+
+if [[ ! -d $OUT_DIR ]]; then
+  defconfigs_update
+fi
 
 for arg in "$@"; do
   case "$arg" in
@@ -37,6 +43,7 @@ for arg in "$@"; do
   esac
 done
 
+mkdir -p "$OUT_DIR" "$CCACHE_DIR"
 
 docker run --rm -it \
        -u "$(id -u):$(id -g)" \
@@ -52,6 +59,6 @@ docker run --rm -it \
          set -e
          ccache -M 10G
          '"$CMD_CONFIG"'
-         make "$@" -j '"$JOBS"'
+         time make "$@" -j '"$JOBS"'
          ccache -s
        ' -- "${MAKE_ARGS[@]}"

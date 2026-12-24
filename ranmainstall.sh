@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 source ./ranmainstall.env
 
 mkdir -p "$TOOLS_DIR" "$DEPS_DIR"
