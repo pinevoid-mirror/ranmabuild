@@ -47,7 +47,7 @@ for arg in "$@"; do
 
       cd "$WORK_DIR/ak3"
 
-      zip -r9 "$RELEASE_DIR/release/$KERNEL_NAME-$DATE_TAG.zip" ./* -x .git\* README.md
+      zip -r9 "$RELEASE_DIR/recovery/$KERNEL_NAME-$DATE_TAG.zip" ./* -x .git\* README.md
       ;;
   esac
 done
