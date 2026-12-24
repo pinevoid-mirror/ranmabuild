@@ -4,9 +4,10 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update
 RUN apt-get install -y --no-install-recommends \
-            git flex bison \ 
+            git flex bison bc \ 
             cpio lz4 \
             build-essential ccache python2 \
+            libssl-dev libelf-dev perl \
             gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi
 RUN ln -sf /usr/bin/python2 /usr/bin/python
 RUN rm -rf /var/lib/apt/lists/*
