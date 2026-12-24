@@ -16,12 +16,12 @@ fi
 CLEAN=false
 CMD_CONFIG=""
 
-defconfigs_update() {
+config_setup() {
   if [[ -z $DEFCONFIGS ]]; then
     printf "!!! error: defconfigs not specified !!!\n" >&2
     exit 1
   fi
-  CMD_CONFIG="make \"\$@\" $DEFCONFIGS"
+  CMD_CONFIG="make \"\$@\" $DEFCONFIGS menuconfig"
   printf "!!! the %s defconfigs will be updated !!!\n" "$DEFCONFIGS"
 }
 
@@ -34,13 +34,13 @@ for arg in "$@"; do
         printf "!!! warning: one of the dirs was not found during cleaning !!!\n"
       fi
       rm -rf "$OUT_DIR" "$CCACHE_DIR"
-      defconfigs_update
+      config_setup
       ;;
   esac
 done
 
 if [[ $CLEAN == false && (! -d $OUT_DIR || ! -f $OUT_DIR/.config) ]]; then
-  defconfigs_update
+  config_setup
 fi
 
 mkdir -p "$OUT_DIR" "$CCACHE_DIR"
