@@ -21,7 +21,7 @@ for arg in "$@"; do
         printf "!!! error: magiskboot tool not found !!!\n" >&2
         exit 1
       fi
-      if [[ ! -f $TOOLS_DIR/magisk/stock_boot.img ]]; then
+      if [[ ! -f $STOCK_BOOT ]]; then
         printf "!!! error: stock boot image for patching not found !!!\n" >&2
         exit 1
       fi
