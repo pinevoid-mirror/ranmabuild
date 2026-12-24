@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source ./ranmabuild.env
+source "$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )/ranmabuild.env"
 
 if [[ ! -d $SRC_DIR ]]; then
   printf "!!! error: kernel source dir does not exist; build stopped !!!\n" >&2

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source ranmarelease.env
+source "$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )/ranmarelease.env"
 
 if [[ ! -f $IMAGE_PATH || ! -f $DTBO_PATH ]]; then
   printf "!!! error: packed kernel image or dtbo not found in out dir !!!\n" >&2
