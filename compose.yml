@@ -1,0 +1,4 @@
+services:
+  ranmabuild:
+    build: .
+    image: ranmabuild:0.1.0
