@@ -4,7 +4,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update
 RUN apt-get install -y --no-install-recommends \
-            git flex bison bc \ 
+            git flex bison bc openssl \ 
             cpio lz4 \
             build-essential ccache python2 \
             libssl-dev libelf-dev libncurses-dev perl \
