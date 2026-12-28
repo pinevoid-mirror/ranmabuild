@@ -45,13 +45,18 @@ fi
 
 mkdir -p "$OUT_DIR" "$CCACHE_DIR"
 
+SRC_TMP=$(mktemp -d /dev/shm/ranmabuild.XXXXXX)
+trap 'rm -rf "$SRC_TMP"' EXIT
+
+cp -a "$SRC_DIR"/. "$SRC_TMP/"
+
 docker run --rm -it \
        -u "$(id -u):$(id -g)" \
        -e KBUILD_BUILD_USER="$USER" \
        -e KBUILD_BUILD_HOST="$HOSTNAME" \
        -e CCACHE_DIR=/ranmabuild/ccache \
        -v "$CLANG_DIR:/opt/clang:ro,Z" \
-       -v "$SRC_DIR:/ranmabuild/src:ro,Z" \
+       -v "$SRC_TMP:/ranmabuild/src:Z" \
        -v "$OUT_DIR:/ranmabuild/out:Z" \
        -v "$CCACHE_DIR:/ranmabuild/ccache:Z" \
        "$DOCKER_IMAGE_NAME" \
